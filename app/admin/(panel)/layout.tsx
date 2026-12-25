@@ -1,0 +1,26 @@
+import Link from "next/link";
+import { requireAdmin } from "@/lib/auth";
+import { logout } from "@/app/admin/actions";
+
+const links = [
+  { href: "/admin", label: "Dashboard" },
+  { href: "/admin/products", label: "Products" },
+  { href: "/admin/categories", label: "Categories" },
+];
+
+export default async function PanelLayout({ children }: { children: React.ReactNode }) {
+  await requireAdmin();
+  return (
+    <div className="mx-auto max-w-5xl px-4 pb-16">
+      <header className="flex flex-wrap items-center gap-2 py-4">
+        <nav aria-label="Admin" className="flex flex-wrap gap-2">
+          {links.map((l) => <Link key={l.href} href={l.href} className="btn-light">{l.label}</Link>)}
+        </nav>
+        <form action={logout} className="ml-auto">
+          <button className="min-h-11 px-3 font-bold underline">Log out</button>
+        </form>
+      </header>
+      <main>{children}</main>
+    </div>
+  );
+}
