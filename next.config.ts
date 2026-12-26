@@ -1,6 +1,10 @@
+import { existsSync, readdirSync } from "node:fs";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  env: {
+    PUBLIC_IMAGES: existsSync("public/images") ? readdirSync("public/images").join(",") : "",
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

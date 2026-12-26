@@ -1,5 +1,4 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
+import { hasImage } from "@/lib/has-image";
 import type { Metadata } from "next";
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
@@ -14,7 +13,6 @@ import { SITE_URL } from "@/lib/utils";
 export const revalidate = 60;
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const has = (file: string) => existsSync(join(process.cwd(), "public", "images", file));
 const tints = ["bg-peach", "bg-blush", "bg-sky"];
 
 const trust = [
@@ -57,8 +55,8 @@ export default async function HomePage() {
   const chat = whatsappLink(settings.whatsapp, "Assalam o Alaikum! I would like help choosing a gift.");
 
   // An image set in Admin > Hero wins. Otherwise the files in public/images are used.
-  const mobile = hero?.image ?? (has("hero-mobile.jpg") ? "/images/hero-mobile.jpg" : null);
-  const desktop = hero?.image ?? (has("hero-desktop.jpg") ? "/images/hero-desktop.jpg" : null);
+  const mobile = hero?.image ?? (hasImage("hero-mobile.jpg") ? "/images/hero-mobile.jpg" : null);
+  const desktop = hero?.image ?? (hasImage("hero-desktop.jpg") ? "/images/hero-desktop.jpg" : null);
   const image = mobile ?? desktop;
 
   const shared = { alt: "Baby clothes and gift sets from LittleAttire", sizes: "(min-width: 768px) 560px, 100vw" };

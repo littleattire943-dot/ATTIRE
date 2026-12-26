@@ -38,11 +38,12 @@ Status key: ✅ written · ⬜ left · 🧪 needs your test
 - ✅ Vercel Analytics, optional GA4 and GTM, events: add to cart, checkout, purchase, WhatsApp click
 - 🧪 You: review policies, turn on analytics, run PageSpeed Insights
 
-## Phase 5 — Launch (⬜)
-- Fix build or test errors from your live site
-- Lighthouse fixes based on real scores
-- Real photos, products and content
-- Custom domain and Search Console
+## Phase 5 — Launch (in progress)
+- ✅ Fixed: logo, hero, icon and share images could disappear on the live site
+- ⬜ Fix build or test errors from your live site
+- ⬜ Lighthouse fixes based on real scores
+- ⬜ Real photos, products and content
+- ⬜ Custom domain and Search Console
 
 ## Later (optional)
 - Customer accounts and wishlist

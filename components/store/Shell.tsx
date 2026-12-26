@@ -1,6 +1,5 @@
+import { hasImage } from "@/lib/has-image";
 import Link from "next/link";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import Image from "next/image";
 import { getCategories, getSettings, isDemo, whatsappLink } from "@/lib/catalog";
 import { formatPKR } from "@/lib/utils";
@@ -18,7 +17,7 @@ const nav = [
 
 export default async function Shell({ children }: { children: React.ReactNode }) {
   const [settings, categories] = await Promise.all([getSettings(), getCategories()]);
-  const logo = existsSync(join(process.cwd(), "public", "images", "logo.png"));
+  const logo = hasImage("logo.png");
   const chat = whatsappLink(settings.whatsapp, "Assalam o Alaikum! I have a question about LittleAttire.pk");
   const announcement = settings.announcement
     ?? (settings.freeShipping ? `Free Shipping on orders above ${formatPKR(settings.freeShipping)}` : "Cash on Delivery all over Pakistan");
