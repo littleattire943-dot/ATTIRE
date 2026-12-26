@@ -55,6 +55,14 @@ Shop pages can take about a minute to show admin changes.
 - [ ] Track it with the order number and mobile number
 - [ ] Cancel it; stock comes back
 
+## 4d. Phase 4 setup
+1. Supabase SQL Editor: run `supabase/phase4.sql` once.
+2. Admin > Policies: read and edit all three drafts.
+3. Vercel > your project > Analytics > Enable.
+4. Optional Google Analytics: add `NEXT_PUBLIC_GA_ID` in Vercel, then redeploy. Use GA_ID or GTM_ID for GA4, not both, to avoid counting twice.
+5. Search Console: add your site, choose "HTML tag", put only the code in `NEXT_PUBLIC_GOOGLE_VERIFICATION`, redeploy, verify, then submit `sitemap.xml`.
+6. Test speed at pagespeed.web.dev and send Claude a screenshot of the mobile result.
+
 ## 5. Images
 See `public/images/PUT-IMAGES-HERE.md`. To add them on GitHub: open `public/images`, Add file > Upload files, Commit. Vercel redeploys by itself.
 

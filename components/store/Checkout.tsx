@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { placeOrder } from "@/app/checkout/actions";
 import { useCart, writeCart } from "@/lib/cart";
+import { track } from "@/lib/track";
 import { formatPKR } from "@/lib/utils";
 import { cartLines, shippingFor, type CartProduct } from "./cart-lines";
 
@@ -26,6 +27,9 @@ export default function Checkout({ products, fee, freeShipping }: {
   const [pending, start] = useTransition();
   const shipping = shippingFor(subtotal, fee, freeShipping);
 
+  const hasItems = lines.length > 0;
+  useEffect(() => { if (hasItems) track("begin_checkout"); }, [hasItems]);
+
   if (done) {
     return (
       <div role="status" className="card space-y-3 text-center">
@@ -45,6 +49,7 @@ export default function Checkout({ products, fee, freeShipping }: {
       start(async () => {
         const res = await placeOrder(data, lines.map(({ productId, size, quantity }) => ({ productId, size, quantity })));
         if (res.error) return setError(res.error);
+        track("purchase", { transaction_id: String(res.number), value: subtotal + shipping, shipping, currency: "PKR" });
         setDone(res.number!);
         writeCart([]);
         window.scrollTo(0, 0);

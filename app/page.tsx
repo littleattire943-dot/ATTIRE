@@ -1,13 +1,18 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import type { Metadata } from "next";
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import Icon, { Teddy } from "@/components/store/Icon";
+import JsonLd from "@/components/store/JsonLd";
 import { ProductGrid } from "@/components/store/ProductCard";
 import Shell from "@/components/store/Shell";
 import { getCategories, getHero, getProducts, getReviews, getSettings, whatsappLink } from "@/lib/catalog";
 
+import { SITE_URL } from "@/lib/utils";
+
 export const revalidate = 60;
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const has = (file: string) => existsSync(join(process.cwd(), "public", "images", file));
 const tints = ["bg-peach", "bg-blush", "bg-sky"];
@@ -60,6 +65,7 @@ export default async function HomePage() {
 
   return (
     <Shell>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "OnlineStore", name: settings.storeName, url: SITE_URL }} />
       <section className="mx-auto max-w-6xl px-4 pt-4">
         <div className="grid overflow-hidden rounded-3xl bg-peach md:grid-cols-2 md:items-center">
           {image ? (

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import Image from "next/image";
 import { getCategories, getSettings, isDemo, whatsappLink } from "@/lib/catalog";
 import { formatPKR } from "@/lib/utils";
+import Analytics from "./Analytics";
 import CartLink from "./CartLink";
 import Icon from "./Icon";
 import Menu from "./Menu";
@@ -36,6 +37,8 @@ export default async function Shell({ children }: { children: React.ReactNode })
           <Menu className="lg:hidden" label={<><Icon name="menu" /><span className="sr-only">Menu</span></>}>
             <nav aria-label="Mobile" className="absolute inset-x-0 top-full max-h-[75dvh] overflow-y-auto border-b border-peach bg-white p-4 shadow-lg">
               {nav.map(([label, href]) => <Link key={href} href={href} className="block py-3 font-bold">{label}</Link>)}
+              <Link href="/blog" className="block py-3 font-bold">Blog</Link>
+              <Link href="/contact" className="block py-3 font-bold">Contact Us</Link>
               <p className="label mt-2">Shop by category</p>
               <div className="grid grid-cols-2 gap-2">
                 {categories.map((c) => <Link key={c.id} href={`/collections/${c.slug}`} className="rounded-xl bg-peach px-3 py-3 text-sm font-bold">{c.name}</Link>)}
@@ -63,6 +66,7 @@ export default async function Shell({ children }: { children: React.ReactNode })
         </div>
       </header>
 
+      <Analytics />
       <main id="content">{children}</main>
 
       <footer className="mt-12 bg-cocoa text-cream">
@@ -77,6 +81,11 @@ export default async function Shell({ children }: { children: React.ReactNode })
           </nav>
           <div className="text-sm">
             <p className="font-bold">Help</p>
+            <Link href="/contact" className="block py-2 underline">Contact Us</Link>
+            <Link href="/blog" className="block py-2 underline">Blog</Link>
+            <Link href="/policies/shipping" className="block py-2 underline">Shipping Policy</Link>
+            <Link href="/policies/returns" className="block py-2 underline">Returns and Replacement</Link>
+            <Link href="/policies/privacy" className="block py-2 underline">Privacy Policy</Link>
             <Link href="/track-order" className="block py-2 underline">Track your order</Link>
             <p className="py-2">Cash on Delivery · 7-day replacement</p>
             {settings.supportHours && <p className="py-1">{settings.supportHours}</p>}

@@ -31,12 +31,18 @@ Status key: ✅ written · ⬜ left · 🧪 needs your test
 - ✅ Track Your Order (order number + mobile number)
 - 🧪 Test real orders after connecting Supabase
 
-## Phase 4 — Content, SEO, analytics, launch (⬜)
-- Blog (pages and admin)
-- Contact and policy pages
-- Full dynamic sitemap, canonical tags, Open Graph, product structured data
-- Vercel Analytics, GA4, optional GTM, event tracking
-- Lighthouse testing and fixes, custom domain, Search Console
+## Phase 4 — Content, SEO, analytics (✅ written, 🧪 needs your Vercel build and test)
+- ✅ Blog pages and blog admin
+- ✅ Contact page; Privacy, Shipping and Returns pages (drafts, editable in admin)
+- ✅ Sitemap, canonical tags, Open Graph, product structured data
+- ✅ Vercel Analytics, optional GA4 and GTM, events: add to cart, checkout, purchase, WhatsApp click
+- 🧪 You: review policies, turn on analytics, run PageSpeed Insights
+
+## Phase 5 — Launch (⬜)
+- Fix build or test errors from your live site
+- Lighthouse fixes based on real scores
+- Real photos, products and content
+- Custom domain and Search Console
 
 ## Later (optional)
 - Customer accounts and wishlist

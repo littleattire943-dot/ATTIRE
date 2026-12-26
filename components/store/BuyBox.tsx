@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { addToCart } from "@/lib/cart";
+import { track } from "@/lib/track";
 
 export default function BuyBox({ id, name, sizes, stock, whatsapp }: {
   id: string; name: string; sizes: { size: string; stock: number }[]; stock: number; whatsapp: string | null;
@@ -33,7 +34,7 @@ export default function BuyBox({ id, name, sizes, stock, whatsapp }: {
       {stock === 0 ? <p className="font-bold text-red-700">Out of stock</p> : (
         <>
           <button type="button" className="btn w-full" disabled={needsSize}
-            onClick={() => { addToCart(id, size); setAdded(true); }}>
+            onClick={() => { addToCart(id, size); setAdded(true); track("add_to_cart", { currency: "PKR", items: [{ item_id: id, item_name: name, item_variant: size }] }); }}>
             {needsSize ? "Choose a size first" : "Add to Cart"}
           </button>
           <p role="status">

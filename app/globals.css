@@ -26,4 +26,4 @@ h1, h2, h3 { font-family: var(--font-display); }
 
 .rich { @apply min-h-32 space-y-2; }
 .rich ul { @apply list-disc pl-5; }
-.rich h3 { @apply text-lg font-semibold; }
+.rich h2, .rich h3 { @apply text-lg font-semibold; }

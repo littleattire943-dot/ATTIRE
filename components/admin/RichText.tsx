@@ -9,7 +9,11 @@ const tools = [
   ["Heading", "formatBlock"],
 ] as const;
 
-export default function RichText({ initial, onChange }: { initial: string; onChange: (html: string) => void }) {
+export default function RichText({ initial, onChange, label = "Description" }: {
+  initial: string;
+  onChange: (html: string) => void;
+  label?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   // Set the starting text once. Re-rendering it on each key press would move the cursor.
@@ -23,11 +27,11 @@ export default function RichText({ initial, onChange }: { initial: string; onCha
 
   return (
     <div>
-      <span className="label" id="desc-label">Description</span>
+      <span className="label">{label}</span>
       <div className="mb-2 flex flex-wrap gap-2">
-        {tools.map(([label, command]) => (
+        {tools.map(([name, command]) => (
           <button key={command} type="button" className="btn-light" onMouseDown={(e) => e.preventDefault()} onClick={() => run(command)}>
-            {label}
+            {name}
           </button>
         ))}
       </div>
@@ -36,7 +40,7 @@ export default function RichText({ initial, onChange }: { initial: string; onCha
         contentEditable
         role="textbox"
         aria-multiline="true"
-        aria-labelledby="desc-label"
+        aria-label={label}
         className="input rich"
         onInput={(e) => onChange(e.currentTarget.innerHTML)}
         onPaste={(e) => {

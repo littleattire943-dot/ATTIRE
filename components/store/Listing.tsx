@@ -69,6 +69,7 @@ export default async function Listing({ title, intro, path, products, filters, f
         </details>
 
         <p className="text-sm text-mocha">{list.length} {list.length === 1 ? "product" : "products"}</p>
+        <h2 className="sr-only">Products</h2>
         {list.length
           ? <ProductGrid products={list.slice((page - 1) * PER_PAGE, page * PER_PAGE)} />
           : <p className="card">Nothing here yet. <Link href="/shop" className="font-bold underline">See all products</Link></p>}

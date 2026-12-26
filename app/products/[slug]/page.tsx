@@ -4,10 +4,11 @@ import { notFound } from "next/navigation";
 import BuyBox from "@/components/store/BuyBox";
 import Gallery from "@/components/store/Gallery";
 import { Teddy } from "@/components/store/Icon";
+import JsonLd from "@/components/store/JsonLd";
 import { Badges, ProductGrid } from "@/components/store/ProductCard";
 import Shell from "@/components/store/Shell";
 import { getProducts, getSettings, whatsappLink } from "@/lib/catalog";
-import { formatPKR } from "@/lib/utils";
+import { formatPKR, SITE_URL } from "@/lib/utils";
 
 export const revalidate = 60;
 export const generateStaticParams = () => [];
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: p.seoTitle ?? p.name,
     description,
     alternates: { canonical: `/products/${p.slug}` },
-    openGraph: { title: p.name, description, images: p.images.slice(0, 1) },
+    openGraph: { title: p.name, description, ...(p.images[0] && { images: [p.images[0]] }) },
   };
 }
 
@@ -39,6 +40,14 @@ export default async function ProductPage({ params }: Props) {
   return (
     <Shell>
       <div className="mx-auto max-w-6xl px-4 py-6">
+        <JsonLd data={{
+          "@context": "https://schema.org", "@type": "Product", name: product.name,
+          ...(product.images.length && { image: product.images }),
+          offers: {
+            "@type": "Offer", price: product.price, priceCurrency: "PKR", url: `${SITE_URL}/products/${product.slug}`,
+            availability: `https://schema.org/${product.stock > 0 ? "InStock" : "OutOfStock"}`,
+          },
+        }} />
         <Link href="/shop" className="inline-block py-2 text-sm font-bold underline">← All products</Link>
         <div className="grid gap-6 md:grid-cols-2">
           {product.images.length
