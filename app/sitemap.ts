@@ -1,7 +1,15 @@
 import type { MetadataRoute } from "next";
+import { getCategories, getProducts, isDemo } from "@/lib/catalog";
 import { SITE_URL } from "@/lib/utils";
 
-// Products, categories and blogs are added here in Phase 4.
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: SITE_URL, changeFrequency: "weekly", priority: 1 }];
+export const revalidate = 60;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const pages = ["", "/shop", "/new-arrivals", "/best-sellers", "/sale"];
+  const [categories, products] = isDemo ? [[], []] : await Promise.all([getCategories(), getProducts()]);
+  return [
+    ...pages,
+    ...categories.map((c) => `/collections/${c.slug}`),
+    ...products.map((p) => `/products/${p.slug}`),
+  ].map((path) => ({ url: `${SITE_URL}${path}` }));
 }

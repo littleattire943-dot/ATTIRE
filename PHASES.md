@@ -2,23 +2,26 @@
 
 Status key: ✅ written · ⬜ left · 🧪 needs your test
 
-## Phase 1 — Foundation and core admin (✅ written, 🧪 not yet built or tested)
+## Phase 1 — Foundation and core admin (✅ written, 🧪 needs your Vercel build and test)
 - ✅ Next.js + Tailwind setup, brand colours and fonts
 - ✅ Database for all phases, security rules, image storage (`supabase/schema.sql`)
 - ✅ Admin login (admin role only)
 - ✅ Dashboard: product count, order count, sales, recent orders
 - ✅ Products: add, edit, delete, search, photos, sizes, stock, badges, featured, hide, SEO fields, description editor
 - ✅ Categories: add, edit, delete, photo, position
-- ✅ "Opening soon" home page, robots.txt, basic sitemap
+- ✅ robots.txt, basic sitemap
 - 🧪 First Vercel build and the test list in README.md
 
-## Phase 2 — Storefront (⬜)
-- Announcement bar, header, mega menu, search, footer
-- All 14 homepage sections
-- Shop All, category, New Arrivals, Best Sellers, Sale pages with filters
-- Product detail page
-- Admin: hero/banner and settings (free shipping amount, WhatsApp number)
-- WhatsApp floating button
+## Phase 2 — Storefront (✅ written, 🧪 needs your Vercel build and test)
+- ✅ Announcement bar, header, mobile menu, mega menu, search, footer
+- ✅ Homepage sections (the Instagram section shows a link, not a live photo feed)
+- ✅ Shop All, category, New Arrivals, Best Sellers, Sale pages with filters and sort
+- ✅ Product page with photos, sizes, WhatsApp order button
+- ✅ Admin: homepage banner, reviews, settings
+- ✅ WhatsApp floating button (appears once you save your number)
+- ✅ Sample preview mode until Supabase is connected
+- ✅ Sitemap includes categories and products
+- 🧪 Layout previewed outside Next.js with sample data. Admin pages not previewed. No Lighthouse score yet.
 
 ## Phase 3 — Cart, checkout and orders (⬜)
 - Cart and COD checkout (prices and stock checked by the database)
@@ -37,13 +40,11 @@ Status key: ✅ written · ⬜ left · 🧪 needs your test
 - Customer accounts and wishlist
 - Online payments
 
-## Decisions needed
-| Question | Needed by |
+## Needed from you
+| Item | Where / when |
 |---|---|
-| Free shipping amount and normal delivery charge | Phase 2 |
-| WhatsApp number, Instagram link | Phase 2 |
-| Category list and size list | Phase 2 |
-| Real customer reviews (no invented ones) | Phase 2 |
-| Proof for "Organic", "BPA-Free", "Hypoallergenic" claims | Phase 2 |
-| Real support hours (brief says 24/7) | Phase 2 |
+| Delivery charge, free shipping amount, WhatsApp, Instagram, support hours | Admin > Settings |
+| Real categories and sizes | Admin |
+| Real customer reviews | Admin > Reviews |
+| Proof for "Organic", "BPA-Free", "Hypoallergenic" claims before we show them | Anytime |
 | Replacement and return rules | Phase 4 |

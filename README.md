@@ -12,9 +12,13 @@ Next.js 16 + Supabase + Vercel. See `PHASES.md` for progress.
 Check that `package.json` is at the top level of the repository, next to the `app` folder.
 If `.gitignore` is hidden on your computer and does not upload, that is fine for web uploads.
 
+If Vercel says **"does not contain the requested branch or commit reference"**, the repository is still empty. Upload the files, press **Commit changes**, check that you can see them on the repository page, then import again.
+
+To update to a new phase, upload the new files the same way into the same repository. Files with the same name are replaced.
+
 ## 2. Supabase
 1. Create a project at supabase.com. Choose the region closest to Pakistan (Mumbai or Singapore).
-2. SQL Editor: paste all of `supabase/schema.sql` and Run (once only).
+2. SQL Editor: paste all of `supabase/schema.sql` and Run (once only). Then run `supabase/phase2.sql` the same way (once only).
 3. Authentication > Users > Add user (your email and a strong password, auto-confirm).
 4. SQL Editor: run `supabase/make-admin.sql` with your email in it. Do not commit your email to GitHub.
 5. Authentication settings: turn off new user sign-ups.
@@ -35,9 +39,20 @@ If `.gitignore` is hidden on your computer and does not upload, that is fine for
 - [ ] Delete it
 - [ ] `/robots.txt` and `/sitemap.xml` open
 
+## 4b. Test Phase 2
+- [ ] Home page, menu and category links work on your phone
+- [ ] Search, filter and sort work on Shop All
+- [ ] A product page shows photos and sizes
+- [ ] Save your WhatsApp number in Admin > Settings; the order button works
+- [ ] Change the banner in Admin > Banner
+
+Without the two Supabase variables the site shows sample products (preview mode).
+Shop pages can take about a minute to show admin changes.
+
 ## 5. Images
 See `public/images/PUT-IMAGES-HERE.md`. To add them on GitHub: open `public/images`, Add file > Upload files, Commit. Vercel redeploys by itself.
 
-## Known limits in Phase 1
+## Known limits
 - A photo uploaded on a form that you never save stays in Supabase storage. You can delete it there.
-- Not built or run yet, because the package registry was unreachable when it was written.
+- Not built with Next.js yet, because package downloads were blocked where it was written.
+- Online cart and checkout arrive in Phase 3.
