@@ -4,6 +4,7 @@ import { join } from "node:path";
 import Image from "next/image";
 import { getCategories, getSettings, isDemo, whatsappLink } from "@/lib/catalog";
 import { formatPKR } from "@/lib/utils";
+import CartLink from "./CartLink";
 import Icon from "./Icon";
 import Menu from "./Menu";
 
@@ -57,6 +58,7 @@ export default async function Shell({ children }: { children: React.ReactNode })
 
           <div className="flex">
             <Link href="/shop#search" aria-label="Search" className="flex size-11 items-center justify-center"><Icon name="search" /></Link>
+            <CartLink />
           </div>
         </div>
       </header>
@@ -75,6 +77,7 @@ export default async function Shell({ children }: { children: React.ReactNode })
           </nav>
           <div className="text-sm">
             <p className="font-bold">Help</p>
+            <Link href="/track-order" className="block py-2 underline">Track your order</Link>
             <p className="py-2">Cash on Delivery · 7-day replacement</p>
             {settings.supportHours && <p className="py-1">{settings.supportHours}</p>}
             {chat && <a href={chat} className="block py-2 underline">WhatsApp us</a>}

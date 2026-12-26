@@ -8,11 +8,10 @@ export default async function DashboardPage() {
     supabase.from("orders").select("*", { count: "exact", head: true }),
     supabase.from("orders").select("id, order_number, customer_name, total, status")
       .order("created_at", { ascending: false }).limit(5),
-    // Supabase returns at most 1000 rows by default. Phase 3 replaces this with a database total.
-    supabase.from("orders").select("total").neq("status", "cancelled"),
+    supabase.rpc("sales_total"),
   ]);
   const failed = products.error ?? orders.error ?? recent.error ?? sales.error;
-  const salesTotal = (sales.data ?? []).reduce((sum, o) => sum + o.total, 0);
+  const salesTotal = Number(sales.data ?? 0);
   const stats = [
     ["Products", products.count ?? 0],
     ["Orders", orders.count ?? 0],
@@ -42,7 +41,7 @@ export default async function DashboardPage() {
               </li>
             ))}
           </ul>
-        ) : <p className="text-mocha">No orders yet. Checkout arrives in Phase 3.</p>}
+        ) : <p className="text-mocha">No orders yet.</p>}
       </section>
     </div>
   );

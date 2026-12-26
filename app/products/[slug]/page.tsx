@@ -51,7 +51,7 @@ export default async function ProductPage({ params }: Props) {
               <span className="text-2xl font-bold">{formatPKR(product.price)}</span>
               {product.compareAt && <s className="text-mocha">{formatPKR(product.compareAt)}</s>}
             </p>
-            <BuyBox name={product.name} sizes={product.sizes} stock={product.stock}
+            <BuyBox id={product.id} name={product.name} sizes={product.sizes} stock={product.stock}
               whatsapp={whatsappLink(settings.whatsapp, product.name)} />
             <ul className="card space-y-1 text-sm font-bold">
               <li>♥ Cash on Delivery nationwide</li>

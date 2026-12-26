@@ -6,6 +6,8 @@ export const BADGES = [
   { value: "sale", label: "Sale" },
 ] as const;
 
+export const ORDER_STATUSES = ["pending", "confirmed", "shipped", "delivered", "cancelled"] as const;
+
 export const formatPKR = (n: number) => `Rs. ${n.toLocaleString("en-PK")}`;
 
 export const slugify = (s: string) =>

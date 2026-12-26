@@ -23,11 +23,13 @@ Status key: ✅ written · ⬜ left · 🧪 needs your test
 - ✅ Sitemap includes categories and products
 - 🧪 Layout previewed outside Next.js with sample data. Admin pages not previewed. No Lighthouse score yet.
 
-## Phase 3 — Cart, checkout and orders (⬜)
-- Cart and COD checkout (prices and stock checked by the database)
-- Spam protection for order form
-- Admin: orders list, details, status updates
-- Track Your Order
+## Phase 3 — Cart, checkout and orders (✅ written, 🧪 needs your Vercel build and test)
+- ✅ Add to Cart, cart page, Cash on Delivery checkout
+- ✅ Database checks prices, stock and delivery charge
+- ✅ Spam limits: hidden bot field, 3 orders per number per hour, 30 orders per 10 minutes overall
+- ✅ Admin: orders list, details, status, WhatsApp confirm button; cancelling returns stock
+- ✅ Track Your Order (order number + mobile number)
+- 🧪 Test real orders after connecting Supabase
 
 ## Phase 4 — Content, SEO, analytics, launch (⬜)
 - Blog (pages and admin)

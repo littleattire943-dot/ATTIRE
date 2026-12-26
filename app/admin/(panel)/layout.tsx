@@ -4,6 +4,7 @@ import { logout } from "@/app/admin/actions";
 
 const links = [
   { href: "/admin", label: "Dashboard" },
+  { href: "/admin/orders", label: "Orders" },
   { href: "/admin/products", label: "Products" },
   { href: "/admin/categories", label: "Categories" },
   { href: "/admin/hero", label: "Banner" },

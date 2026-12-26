@@ -3,9 +3,10 @@
 import { startTransition, useActionState } from "react";
 
 // Shows the server's message and keeps what you typed.
-export default function ActionForm({ action, children }: {
+export default function ActionForm({ action, children, label = "Save" }: {
   action: (prev: string, form: FormData) => Promise<string>;
   children: React.ReactNode;
+  label?: string;
 }) {
   const [message, run, pending] = useActionState(action, "");
   return (
@@ -15,7 +16,7 @@ export default function ActionForm({ action, children }: {
       startTransition(() => run(data));
     }}>
       {children}
-      <button className="btn w-full" disabled={pending}>{pending ? "Saving…" : "Save"}</button>
+      <button className="btn w-full" disabled={pending}>{pending ? "Please wait…" : label}</button>
       {message && <p role="status" className="font-bold">{message}</p>}
     </form>
   );

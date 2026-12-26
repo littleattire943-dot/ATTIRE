@@ -18,7 +18,7 @@ To update to a new phase, upload the new files the same way into the same reposi
 
 ## 2. Supabase
 1. Create a project at supabase.com. Choose the region closest to Pakistan (Mumbai or Singapore).
-2. SQL Editor: paste all of `supabase/schema.sql` and Run (once only). Then run `supabase/phase2.sql` the same way (once only).
+2. SQL Editor: paste all of `supabase/schema.sql` and Run (once only). Then run `supabase/phase2.sql` the same way (once only), then `supabase/phase3.sql` (once only).
 3. Authentication > Users > Add user (your email and a strong password, auto-confirm).
 4. SQL Editor: run `supabase/make-admin.sql` with your email in it. Do not commit your email to GitHub.
 5. Authentication settings: turn off new user sign-ups.
@@ -49,10 +49,17 @@ To update to a new phase, upload the new files the same way into the same reposi
 Without the two Supabase variables the site shows sample products (preview mode).
 Shop pages can take about a minute to show admin changes.
 
+## 4c. Test Phase 3
+- [ ] Add a product to the cart and place a test order
+- [ ] The order shows in Admin > Orders and stock goes down
+- [ ] Track it with the order number and mobile number
+- [ ] Cancel it; stock comes back
+
 ## 5. Images
 See `public/images/PUT-IMAGES-HERE.md`. To add them on GitHub: open `public/images`, Add file > Upload files, Commit. Vercel redeploys by itself.
 
 ## Known limits
 - A photo uploaded on a form that you never save stays in Supabase storage. You can delete it there.
 - Not built with Next.js yet, because package downloads were blocked where it was written.
-- Online cart and checkout arrive in Phase 3.
+- Saving a product in admin overwrites its stock. Reopen the page before editing if new orders came in.
+- Spam limits reduce fake orders but cannot stop all of them. Confirm on WhatsApp before shipping.
