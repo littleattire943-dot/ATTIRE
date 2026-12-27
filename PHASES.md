@@ -39,6 +39,7 @@ Status key: ✅ written · ⬜ left · 🧪 needs your test
 - 🧪 You: review policies, turn on analytics, run PageSpeed Insights
 
 ## Phase 5 — Launch (in progress)
+- ✅ Full-width banner with separate phone and computer images (`supabase/phase5.sql`)
 - ✅ Fixed: logo, hero, icon and share images could disappear on the live site
 - ⬜ Fix build or test errors from your live site
 - ⬜ Lighthouse fixes based on real scores

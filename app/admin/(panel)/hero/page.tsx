@@ -9,7 +9,7 @@ export default async function HeroPage() {
       <h1 className="text-2xl font-semibold">Homepage banner</h1>
       <HeroForm initial={{
         id: data?.id, heading: data?.heading ?? "Perfect for Every Little One", subheading: data?.subheading ?? "",
-        ctaLabel: data?.cta_label ?? "", ctaHref: data?.cta_href ?? "", imagePath: data?.image_path ?? null,
+        ctaLabel: data?.cta_label ?? "", ctaHref: data?.cta_href ?? "", imagePath: data?.image_path ?? null, mobilePath: data?.mobile_image_path ?? null, showText: data?.show_text ?? false,
       }} />
     </div>
   );

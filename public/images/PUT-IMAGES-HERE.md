@@ -1,5 +1,7 @@
 # Images folder
 
+You can also upload banners in Admin > Banner (easier).
+
 Use these exact names (all lowercase). The site works without them.
 
 | File | Size (pixels) | Keep under | Used for | Shows from |

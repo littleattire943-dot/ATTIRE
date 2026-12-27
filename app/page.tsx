@@ -1,8 +1,9 @@
 import { hasImage } from "@/lib/has-image";
 import type { Metadata } from "next";
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import Icon, { Teddy } from "@/components/store/Icon";
+import Banner from "@/components/store/Banner";
 import JsonLd from "@/components/store/JsonLd";
 import { ProductGrid } from "@/components/store/ProductCard";
 import Shell from "@/components/store/Shell";
@@ -54,33 +55,37 @@ export default async function HomePage() {
   const featured = products.filter((p) => p.isFeatured).slice(0, 8);
   const chat = whatsappLink(settings.whatsapp, "Assalam o Alaikum! I would like help choosing a gift.");
 
-  // An image set in Admin > Hero wins. Otherwise the files in public/images are used.
-  const mobile = hero?.image ?? (hasImage("hero-mobile.jpg") ? "/images/hero-mobile.jpg" : null);
-  const desktop = hero?.image ?? (hasImage("hero-desktop.jpg") ? "/images/hero-desktop.jpg" : null);
-  const image = mobile ?? desktop;
-
-  const shared = { alt: "Baby clothes and gift sets from LittleAttire", sizes: "(min-width: 768px) 560px, 100vw" };
+  // Images from Admin > Banner win. Otherwise the files in public/images are used.
+  const fromFile = (name: string) => (hasImage(name) ? `/images/${name}` : null);
+  const [wide, tall] = hero?.image || hero?.mobileImage
+    ? [hero.image, hero.mobileImage]
+    : [fromFile("hero-desktop.jpg"), fromFile("hero-mobile.jpg")];
+  const banner = wide || tall ? { desktop: (wide ?? tall)!, mobile: (tall ?? wide)! } : null;
+  const text = {
+    heading: hero?.heading ?? "Perfect for Every Little One",
+    subheading: hero?.subheading ?? "Soft newborn clothes and gift sets, delivered to your door.",
+    label: hero?.ctaLabel || "Shop Now",
+    href: hero?.ctaHref || "/shop",
+  };
 
   return (
     <Shell>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "OnlineStore", name: settings.storeName, url: SITE_URL }} />
-      <section className="mx-auto max-w-6xl px-4 pt-4">
-        <div className="grid overflow-hidden rounded-3xl bg-peach md:grid-cols-2 md:items-center">
-          {image ? (
-            <picture className="block md:order-2">
-              {desktop && <source media="(min-width: 768px)" srcSet={getImageProps({ ...shared, src: desktop, width: 1920, height: 800 }).props.srcSet} sizes={shared.sizes} />}
-              <img {...getImageProps({ ...shared, src: image, width: 1080, height: 1350 }).props} alt={shared.alt}
-                fetchPriority="high" loading="eager" className="h-auto max-h-[60dvh] w-full object-cover" />
-            </picture>
-          ) : <Teddy className="mx-auto w-44 pt-6 md:order-2 md:w-72 md:py-8" />}
-          <div className="space-y-3 p-6 md:p-10">
-            <p className="font-bold text-orange">Made with Love ♥</p>
-            <h1 className="text-4xl font-semibold leading-tight md:text-5xl">{hero?.heading ?? "Perfect for Every Little One"}</h1>
-            <p className="text-lg text-mocha">{hero?.subheading ?? "Soft newborn clothes and gift sets, delivered to your door."}</p>
-            <Link href={hero?.ctaHref || "/shop"} className="btn">{hero?.ctaLabel || "Shop Now"}</Link>
+      {banner ? (
+        <Banner {...banner} {...text} showText={hero?.showText ?? false} />
+      ) : (
+        <section className="mx-auto max-w-6xl px-4 pt-4">
+          <div className="grid overflow-hidden rounded-3xl bg-peach md:grid-cols-2 md:items-center">
+            <Teddy className="mx-auto w-44 pt-6 md:order-2 md:w-72 md:py-8" />
+            <div className="space-y-3 p-6 md:p-10">
+              <p className="font-bold text-orange">Made with Love ♥</p>
+              <h1 className="text-4xl font-semibold leading-tight md:text-5xl">{text.heading}</h1>
+              <p className="text-lg text-mocha">{text.subheading}</p>
+              <Link href={text.href} className="btn">{text.label}</Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {categories.length > 0 && (
         <Section title="Shop by Collection">

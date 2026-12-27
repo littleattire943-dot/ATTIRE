@@ -16,7 +16,7 @@ export type Settings = {
   instagram: string | null; facebook: string | null; email: string | null;
   supportHours: string | null; announcement: string | null;
 };
-export type Hero = { heading: string; subheading: string | null; ctaLabel: string | null; ctaHref: string | null; image: string | null };
+export type Hero = { heading: string; subheading: string | null; ctaLabel: string | null; ctaHref: string | null; image: string | null; mobileImage: string | null; showText: boolean };
 export type Review = { id: string; customer_name: string; city: string | null; rating: number; body: string };
 
 export const isDemo = !process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -74,6 +74,8 @@ export async function getHero(): Promise<Hero | null> {
   return data && {
     heading: data.heading, subheading: data.subheading, ctaLabel: data.cta_label, ctaHref: data.cta_href,
     image: data.image_path ? imageUrl(data.image_path) : null,
+    mobileImage: data.mobile_image_path ? imageUrl(data.mobile_image_path) : null,
+    showText: data.show_text ?? false,
   };
 }
 

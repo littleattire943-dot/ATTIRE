@@ -63,6 +63,9 @@ Shop pages can take about a minute to show admin changes.
 5. Search Console: add your site, choose "HTML tag", put only the code in `NEXT_PUBLIC_GOOGLE_VERIFICATION`, redeploy, verify, then submit `sitemap.xml`.
 6. Test speed at pagespeed.web.dev and send Claude a screenshot of the mobile result.
 
+## Banner
+Run `supabase/phase5.sql` once, then Admin > Banner: upload a computer image (1920 x 800) and a phone image (1080 x 1350).
+
 ## 5. Images
 See `public/images/PUT-IMAGES-HERE.md`. To add them on GitHub: open `public/images`, Add file > Upload files, Commit. Vercel redeploys by itself.
 

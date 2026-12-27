@@ -19,13 +19,13 @@ export default function HeroForm({ initial }: { initial: HeroInput }) {
   const [uploading, setUploading] = useState(false);
   const [saving, startSaving] = useTransition();
 
-  async function pick(file?: File) {
+  async function pick(key: "imagePath" | "mobilePath", file?: File) {
     if (!file) return;
     setUploading(true);
     setMessage("");
     try {
-      const imagePath = await uploadImage(file, "banners");
-      setForm((f) => ({ ...f, imagePath }));
+      const path = await uploadImage(file, "banners");
+      setForm((f) => ({ ...f, [key]: path }));
     } catch (e) {
       setMessage(e instanceof Error ? e.message : "Upload failed.");
     } finally {
@@ -50,15 +50,24 @@ export default function HeroForm({ initial }: { initial: HeroInput }) {
           <input className="input" required={key === "heading"} value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} />
         </label>
       ))}
-      {form.imagePath && (
-        <>
-          <Image src={imageUrl(form.imagePath)} alt="Current banner" width={400} height={400} className="h-auto w-full max-w-sm rounded-2xl" />
-          <button type="button" className="font-bold text-red-700" onClick={() => setForm({ ...form, imagePath: null })}>Remove photo</button>
-        </>
-      )}
-      <p className="text-sm text-mocha">Photo 1080 × 1350 works best. Without one, the files in public/images are used.</p>
-      <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Banner photo" className="block max-w-full"
-        disabled={uploading} onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
+      {([["imagePath", "Computer banner (1920 × 800)"], ["mobilePath", "Phone banner (1080 × 1350)"]] as const).map(([key, label]) => (
+        <fieldset key={key} className="space-y-2 rounded-2xl bg-cream p-3">
+          <legend className="label">{label}</legend>
+          {form[key] && (
+            <>
+              <Image src={imageUrl(form[key])} alt={label} width={400} height={400} className="h-auto w-full max-w-sm rounded-2xl" />
+              <button type="button" className="font-bold text-red-700" onClick={() => setForm({ ...form, [key]: null })}>Remove photo</button>
+            </>
+          )}
+          <input type="file" accept="image/jpeg,image/png,image/webp" aria-label={label} className="block max-w-full"
+            disabled={uploading} onChange={(e) => { pick(key, e.target.files?.[0]); e.target.value = ""; }} />
+        </fieldset>
+      ))}
+      <label className="flex min-h-11 items-center gap-2">
+        <input type="checkbox" className="size-5" checked={form.showText} onChange={(e) => setForm({ ...form, showText: e.target.checked })} />
+        Show heading and button on top of the image
+      </label>
+      <p className="text-sm text-mocha">Leave unticked if your text is already designed inside the image.</p>
       <button className="btn w-full" disabled={saving || uploading}>{uploading ? "Uploading…" : saving ? "Saving…" : "Save"}</button>
       {message && <p role="status" className="font-bold">{message}</p>}
     </form>

@@ -7,7 +7,7 @@ const toBlob = (canvas: HTMLCanvasElement, type: string) =>
 // Shrinks phone photos in the browser (max 1600px) before upload, then stores them.
 export async function uploadImage(file: File, folder: "products" | "categories" | "banners" | "blogs") {
   const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, (folder === "banners" ? 1920 : 1600) / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
