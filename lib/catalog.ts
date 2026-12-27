@@ -88,6 +88,6 @@ export async function getReviews(): Promise<Review[]> {
 
 export const whatsappLink = (number: string | null, message: string) => {
   if (!number) return null;
-  const digits = number.replace(/\D/g, "").replace(/^0/, "92");
+  const digits = number.replace(/\D/g, "").replace(/^00/, "").replace(/^0/, "92");
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 };

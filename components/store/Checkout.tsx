@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
 import { placeOrder } from "@/app/checkout/actions";
-import { useCart, writeCart } from "@/lib/cart";
+import { useCart, useCartReady, writeCart } from "@/lib/cart";
 import { track } from "@/lib/track";
 import { formatPKR } from "@/lib/utils";
 import { cartLines, shippingFor, type CartProduct } from "./cart-lines";
@@ -21,6 +21,7 @@ export default function Checkout({ products, fee, freeShipping }: {
   products: CartProduct[]; fee: number; freeShipping: number | null;
 }) {
   const items = useCart();
+  const ready = useCartReady();
   const { lines, subtotal, problem } = cartLines(items, products);
   const [error, setError] = useState("");
   const [done, setDone] = useState(0);
@@ -39,6 +40,7 @@ export default function Checkout({ products, fee, freeShipping }: {
       </div>
     );
   }
+  if (!ready) return <p className="card text-center">Loading your cart…</p>;
   if (!lines.length) return <p className="card text-center">Your cart is empty. <Link href="/shop" className="font-bold underline">Shop now</Link></p>;
 
   return (

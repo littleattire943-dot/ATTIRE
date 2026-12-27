@@ -37,6 +37,9 @@ const parse = (raw: string): CartItem[] => {
 
 export const useCart = () => parse(useSyncExternalStore(subscribe, read, () => "[]"));
 
+// False on the server and during the first paint, before the saved cart can be read.
+export const useCartReady = () => useSyncExternalStore(subscribe, () => true, () => false);
+
 export function addToCart(productId: string, size: string) {
   const items = parse(read());
   const found = items.find((i) => i.productId === productId && i.size === size);
