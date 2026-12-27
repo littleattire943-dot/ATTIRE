@@ -8,7 +8,8 @@ export default async function CategoriesPage() {
   const { supabase } = await requireAdmin();
   const { data, error } = await supabase.from("categories").select("*").order("position").order("name");
 
-  const list = (data ?? []).map((c) => ({ ...c, parentId: (c.parent_id ?? null) as string | null }));
+  type Row = { id: string; name: string; position: number; image_path: string | null; parent_id?: string | null };
+  const list = ((data ?? []) as Row[]).map((c) => ({ ...c, parentId: c.parent_id ?? null }));
   const tree = categoryTree(list);
   const parents = tree.map(({ id, name }) => ({ id, name }));
   const row = (c: (typeof list)[number], sub = false) => (
