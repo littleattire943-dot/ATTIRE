@@ -18,7 +18,7 @@ To update to a new phase, upload the new files the same way into the same reposi
 
 ## 2. Supabase
 1. Create a project at supabase.com. Choose the region closest to Pakistan (Mumbai or Singapore).
-2. SQL Editor: paste all of `supabase/schema.sql` and Run (once only). Then run `supabase/phase2.sql` the same way (once only), then `supabase/phase3.sql` (once only).
+2. SQL Editor: paste all of `supabase/schema.sql` and Run (once only). Then run `supabase/phase2.sql` the same way (once only), then `supabase/phase3.sql`, `supabase/phase4.sql` and `supabase/phase5.sql` (each once only).
 3. Authentication > Users > Add user (your email and a strong password, auto-confirm).
 4. SQL Editor: run `supabase/make-admin.sql` with your email in it. Do not commit your email to GitHub.
 5. Authentication settings: turn off new user sign-ups.

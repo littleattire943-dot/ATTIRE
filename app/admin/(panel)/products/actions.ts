@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import sanitizeHtml from "sanitize-html";
 import { requireAdmin } from "@/lib/auth";
+import { keepLiveStock, type Stock } from "@/lib/stock";
 import { BADGES, BUCKET, slugify } from "@/lib/utils";
 
 export type ProductInput = {
@@ -21,6 +22,7 @@ export type ProductInput = {
   seoDescription: string;
   variants: { size: string; stock: number }[];
   images: string[];
+  loaded?: Stock; // stock as it was when the edit page opened
 };
 
 const isCount = (n: number) => Number.isInteger(n) && n >= 0 && n <= 10_000_000;
@@ -30,7 +32,7 @@ export async function saveProduct(input: ProductInput): Promise<{ id?: string; e
 
   const name = input.name.trim();
   const slug = slugify(input.slug || name);
-  const variants = input.variants
+  let variants = input.variants
     .map((v) => ({ size: v.size.trim(), stock: v.stock }))
     .filter((v) => v.size);
 
@@ -46,6 +48,17 @@ export async function saveProduct(input: ProductInput): Promise<{ id?: string; e
   if (input.images.some((p) => !/^products\/[\w-]+\.(webp|jpg)$/.test(p)))
     return { error: "Invalid image path." };
 
+  let stock = variants.length ? variants.reduce((s, v) => s + v.stock, 0) : input.stock;
+  if (input.id && input.loaded) {
+    const live = await supabase.from("products").select("stock, product_variants(size, stock)").eq("id", input.id).single();
+    if (live.error) return { error: live.error.message };
+    ({ stock, variants } = keepLiveStock(
+      { stock: input.stock, variants },
+      input.loaded,
+      { stock: live.data.stock, variants: live.data.product_variants },
+    ));
+  }
+
   const row = {
     name,
     slug,
@@ -56,7 +69,7 @@ export async function saveProduct(input: ProductInput): Promise<{ id?: string; e
     price: input.price,
     compare_at_price: input.compareAt,
     category_id: input.categoryId || null,
-    stock: variants.length ? variants.reduce((s, v) => s + v.stock, 0) : input.stock,
+    stock,
     badges: input.badges.filter((b) => BADGES.some((x) => x.value === b)),
     is_featured: input.isFeatured,
     is_active: input.isActive,

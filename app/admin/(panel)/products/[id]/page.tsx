@@ -15,6 +15,8 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
 
   const byPosition = (a: { position: number }, b: { position: number }) => a.position - b.position;
 
+  const variants = [...p.product_variants].sort(byPosition).map((v) => ({ size: v.size, stock: v.stock }));
+
   return (
     <>
       <h1 className="mb-4 text-2xl font-semibold">Edit product</h1>
@@ -34,7 +36,8 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
           isActive: p.is_active,
           seoTitle: p.seo_title ?? "",
           seoDescription: p.seo_description ?? "",
-          variants: [...p.product_variants].sort(byPosition).map((v) => ({ size: v.size, stock: v.stock })),
+          variants,
+          loaded: { stock: p.stock, variants },
           images: [...p.product_images].sort(byPosition).map((i) => i.path),
         }}
       />

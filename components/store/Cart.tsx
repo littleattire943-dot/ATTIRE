@@ -2,17 +2,19 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCart, writeCart } from "@/lib/cart";
+import { useCart, useCartReady, writeCart } from "@/lib/cart";
 import { formatPKR } from "@/lib/utils";
 import { cartLines, type CartProduct } from "./cart-lines";
 import { Teddy } from "./Icon";
 
 export default function Cart({ products, freeShipping }: { products: CartProduct[]; freeShipping: number | null }) {
   const items = useCart();
+  const ready = useCartReady();
   const { lines, subtotal, problem } = cartLines(items, products);
   const change = (productId: string, size: string, quantity: number) =>
     writeCart(items.map((i) => (i.productId === productId && i.size === size ? { ...i, quantity } : i)).filter((i) => i.quantity > 0));
 
+  if (!ready) return <p className="card text-center">Loading your cart…</p>;
   if (!lines.length) {
     return <div className="card space-y-3 text-center"><p>Your cart is empty ♥</p><Link href="/shop" className="btn">Start shopping</Link></div>;
   }
