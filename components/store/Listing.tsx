@@ -1,21 +1,23 @@
 import Link from "next/link";
 import { getCategories, type Product } from "@/lib/catalog";
+import { AGES, categoryTree, inCategory, sizeFitsAge } from "@/lib/categories";
 import { ProductGrid } from "./ProductCard";
 import Shell from "./Shell";
 
-export type Filters = { q?: string; category?: string; min?: string; max?: string; stock?: string; sort?: string; page?: string };
+export type Filters = { q?: string; category?: string; min?: string; max?: string; stock?: string; sort?: string; page?: string; age?: string };
 const PER_PAGE = 24;
 
-export default async function Listing({ title, intro, path, products, filters, fixedCategory }: {
-  title: string; intro?: string; path: string; products: Product[]; filters: Filters; fixedCategory?: boolean;
+export default async function Listing({ title, intro, path, products, filters, fixedCategory, extra }: {
+  title: string; intro?: string; path: string; products: Product[]; filters: Filters; fixedCategory?: boolean; extra?: React.ReactNode;
 }) {
   const categories = await getCategories();
-  const { q = "", category = "", min = "", max = "", stock = "", sort = "" } = filters;
-  const categoryId = categories.find((c) => c.slug === category)?.id;
+  const { q = "", category = "", min = "", max = "", stock = "", sort = "", age = "" } = filters;
+  const chosen = categories.find((c) => c.slug === category);
 
   const list = products.filter((p) =>
     (!q || p.name.toLowerCase().includes(String(q).toLowerCase())) &&
-    (!category || p.categoryId === categoryId) &&
+    (!category || (!!chosen && inCategory(p, chosen, categories))) &&
+    (!age || p.sizes.some((s) => sizeFitsAge(s.size, String(age)) && s.stock > 0)) &&
     (!min || p.price >= Number(min)) &&
     (!max || p.price <= Number(max)) &&
     (!stock || p.stock > 0));
@@ -24,7 +26,7 @@ export default async function Listing({ title, intro, path, products, filters, f
 
   const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
   const page = Math.min(pages, Math.max(1, Number.parseInt(filters.page ?? "1", 10) || 1));
-  const link = (n: number) => `${path}?${new URLSearchParams({ q, category, min, max, stock, sort, page: String(n) })}`;
+  const link = (n: number) => `${path}?${new URLSearchParams({ q, category, min, max, stock, sort, age, page: String(n) })}`;
 
   return (
     <Shell>
@@ -34,24 +36,45 @@ export default async function Listing({ title, intro, path, products, filters, f
           {intro && <p className="text-mocha">{intro}</p>}
         </div>
 
+        {extra}
+
         <form id="search" role="search" action={path} className="flex gap-2">
           <input className="input" name="q" defaultValue={q} placeholder="Search baby clothes, gifts…" aria-label="Search products" />
           <button className="btn">Search</button>
         </form>
 
+        <nav aria-label="Shop by age" className="flex gap-2 overflow-x-auto p-1">
+          {["", ...AGES].map((a) => (
+            <Link key={a} href={`${path}?${new URLSearchParams({ q, category, min, max, stock, sort, age: a })}`}
+              aria-current={a === age ? "true" : undefined} className={`shrink-0 ${a === age ? "btn" : "btn-light"}`}>
+              {a ? `${a} M` : "All ages"}
+            </Link>
+          ))}
+        </nav>
+
         <details className="card">
           <summary className="min-h-8 cursor-pointer font-bold">Filter and sort</summary>
-          <form action={path} className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-5">
+          <form action={path} className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">
             {q && <input type="hidden" name="q" value={q} />}
             {!fixedCategory && (
               <label className="col-span-2 md:col-span-1">
                 <span className="label">Category</span>
                 <select className="input" name="category" defaultValue={category}>
                   <option value="">All</option>
-                  {categories.map((c) => <option key={c.id} value={c.slug}>{c.name}</option>)}
+                  {categoryTree(categories).flatMap((m) => [
+                    <option key={m.id} value={m.slug}>{m.name}</option>,
+                    ...m.children.map((c) => <option key={c.id} value={c.slug}>— {c.name}</option>),
+                  ])}
                 </select>
               </label>
             )}
+            <label>
+              <span className="label">Age</span>
+              <select className="input" name="age" defaultValue={age}>
+                <option value="">All ages</option>
+                {AGES.map((a) => <option key={a} value={a}>{a} months</option>)}
+              </select>
+            </label>
             <label><span className="label">Min price</span><input className="input" type="number" name="min" min={0} defaultValue={min} /></label>
             <label><span className="label">Max price</span><input className="input" type="number" name="max" min={0} defaultValue={max} /></label>
             <label>
@@ -64,7 +87,7 @@ export default async function Listing({ title, intro, path, products, filters, f
                 <option value="">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option>
               </select>
             </label>
-            <button className="btn col-span-2 md:col-span-5">Apply</button>
+            <button className="btn col-span-2 md:col-span-3">Apply</button>
           </form>
         </details>
 

@@ -16,7 +16,7 @@ export default function ActionForm({ action, children, label = "Save" }: {
       startTransition(() => run(data));
     }}>
       {children}
-      <button className="btn w-full" disabled={pending}>{pending ? "Please wait…" : label}</button>
+      <button className="btn w-full" disabled={pending} aria-busy={pending}>{pending ? "Please wait…" : label}</button>
       {message && <p role="status" className="font-bold">{message}</p>}
     </form>
   );

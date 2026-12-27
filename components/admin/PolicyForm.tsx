@@ -12,7 +12,7 @@ export default function PolicyForm({ slug, title, initial }: { slug: string; tit
     <section className="card space-y-3">
       <h2 className="text-lg font-semibold">{title}</h2>
       <RichText label={`${title} text`} initial={initial} onChange={setHtml} />
-      <button type="button" className="btn" disabled={saving}
+      <button type="button" className="btn" disabled={saving} aria-busy={saving}
         onClick={() => startSaving(async () => setMessage(await savePolicy(slug, html)))}>
         {saving ? "Saving…" : "Save"}
       </button>

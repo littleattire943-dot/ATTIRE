@@ -14,6 +14,8 @@ export type ProductInput = {
   price: number;
   compareAt: number | null;
   categoryId: string;
+  gender?: string;
+  hadGender?: boolean;
   stock: number;
   badges: string[];
   isFeatured: boolean;
@@ -70,6 +72,8 @@ export async function saveProduct(input: ProductInput): Promise<{ id?: string; e
     compare_at_price: input.compareAt,
     category_id: input.categoryId || null,
     stock,
+    // Only sent when used, so saving still works before phase6.sql is run.
+    ...((input.gender === "boys" || input.gender === "girls" || input.gender === "both" || input.hadGender) && { gender: input.gender || null }),
     badges: input.badges.filter((b) => BADGES.some((x) => x.value === b)),
     is_featured: input.isFeatured,
     is_active: input.isActive,

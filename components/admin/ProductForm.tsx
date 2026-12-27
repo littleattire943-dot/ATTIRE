@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { saveProduct, type ProductInput } from "@/app/admin/(panel)/products/actions";
+import { AGES, categoryTree } from "@/lib/categories";
 import { uploadImage } from "@/lib/upload";
 import { BADGES, imageUrl } from "@/lib/utils";
 import RichText from "./RichText";
@@ -14,7 +15,7 @@ const empty: ProductInput = {
 };
 
 export default function ProductForm({ categories, initial = empty }: {
-  categories: { id: string; name: string }[];
+  categories: { id: string; name: string; parentId: string | null }[];
   initial?: ProductInput;
 }) {
   const router = useRouter();
@@ -83,7 +84,19 @@ export default function ProductForm({ categories, initial = empty }: {
           <span className="label">Category</span>
           <select className="input" value={form.categoryId} onChange={(e) => set("categoryId", e.target.value)}>
             <option value="">No category</option>
-            {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            {categoryTree(categories).flatMap((m) => [
+              <option key={m.id} value={m.id}>{m.name}</option>,
+              ...m.children.map((c) => <option key={c.id} value={c.id}>— {c.name}</option>),
+            ])}
+          </select>
+        </label>
+        <label className="block">
+          <span className="label">For</span>
+          <select className="input" value={form.gender ?? ""} onChange={(e) => set("gender", e.target.value)}>
+            <option value="">Not set</option>
+            <option value="boys">Baby Boys</option>
+            <option value="girls">Baby Girls</option>
+            <option value="both">Boys and Girls</option>
           </select>
         </label>
       </section>
@@ -107,6 +120,13 @@ export default function ProductForm({ categories, initial = empty }: {
               onClick={() => set("variants", form.variants.filter((_, x) => x !== i))}>✕</button>
           </div>
         ))}
+        <p className="label">Tap an age to add it as a size</p>
+        <div className="flex flex-wrap gap-2">
+          {AGES.map((a) => `${a} months`).map((size) => (
+            <button key={size} type="button" className="btn-light" disabled={form.variants.some((v) => v.size === size)}
+              onClick={() => set("variants", [...form.variants, { size, stock: 0 }])}>+ {size}</button>
+          ))}
+        </div>
         <button type="button" className="btn-light" onClick={() => set("variants", [...form.variants, { size: "", stock: 0 }])}>
           Add size
         </button>
@@ -166,7 +186,7 @@ export default function ProductForm({ categories, initial = empty }: {
       </section>
 
       {error && <p role="alert" className="rounded-xl bg-blush p-3 font-bold">{error}</p>}
-      <button className="btn w-full" disabled={saving || uploading}>{saving ? "Saving…" : "Save product"}</button>
+      <button className="btn w-full" disabled={saving || uploading} aria-busy={saving || uploading}>{saving ? "Saving…" : "Save product"}</button>
     </form>
   );
 }

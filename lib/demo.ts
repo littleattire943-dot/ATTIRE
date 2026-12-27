@@ -9,7 +9,7 @@ export const demoCategories: Category[] = [
   ["Bedding", "bedding"],
   ["Feeding", "feeding"],
   ["Toys", "toys"],
-].map(([name, slug]) => ({ id: slug, name, slug, image: null }));
+].map(([name, slug]) => ({ id: slug, name, slug, image: null, parentId: null }));
 
 const make = (name: string, category: string, price: number, compareAt: number | null, badges: string[]): Product => ({
   id: name,
@@ -19,6 +19,7 @@ const make = (name: string, category: string, price: number, compareAt: number |
   price,
   compareAt,
   categoryId: category,
+  gender: null,
   stock: 10,
   badges,
   isFeatured: true,

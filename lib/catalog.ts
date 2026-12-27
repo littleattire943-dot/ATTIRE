@@ -3,10 +3,10 @@ import { createClient } from "@supabase/supabase-js";
 import { demoCategories, demoProducts } from "./demo";
 import { imageUrl } from "./utils";
 
-export type Category = { id: string; name: string; slug: string; image: string | null };
+export type Category = { id: string; name: string; slug: string; image: string | null; parentId: string | null };
 export type Product = {
   id: string; name: string; slug: string; description: string;
-  price: number; compareAt: number | null; categoryId: string | null;
+  price: number; compareAt: number | null; categoryId: string | null; gender: string | null;
   stock: number; badges: string[]; isFeatured: boolean; images: string[];
   sizes: { size: string; stock: number }[];
   seoTitle: string | null; seoDescription: string | null;
@@ -32,7 +32,7 @@ export const getCategories = cache(async (): Promise<Category[]> => {
   if (isDemo) return demoCategories;
   const { data, error } = await db().from("categories").select("*").order("position").order("name");
   if (error) console.error("categories:", error.message);
-  return (data ?? []).map((c) => ({ id: c.id, name: c.name, slug: c.slug, image: c.image_path ? imageUrl(c.image_path) : null }));
+  return (data ?? []).map((c) => ({ id: c.id, name: c.name, slug: c.slug, image: c.image_path ? imageUrl(c.image_path) : null, parentId: c.parent_id ?? null }));
 });
 
 // Good for a catalogue of up to 1000 products. Filtering happens on the server.
@@ -45,7 +45,7 @@ export const getProducts = cache(async (): Promise<Product[]> => {
   const byPosition = (a: { position: number }, b: { position: number }) => a.position - b.position;
   return (data ?? []).map((p) => ({
     id: p.id, name: p.name, slug: p.slug, description: p.description,
-    price: p.price, compareAt: p.compare_at_price, categoryId: p.category_id,
+    price: p.price, compareAt: p.compare_at_price, categoryId: p.category_id, gender: p.gender ?? null,
     stock: p.stock, badges: p.badges, isFeatured: p.is_featured,
     images: [...p.product_images].sort(byPosition).map((i) => imageUrl(i.path)),
     sizes: [...p.product_variants].sort(byPosition).map((v) => ({ size: v.size, stock: v.stock })),
