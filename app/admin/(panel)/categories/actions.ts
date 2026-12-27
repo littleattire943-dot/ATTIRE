@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { BUCKET, slugify } from "@/lib/utils";
 
-export type CategoryInput = { id?: string; name: string; position: number; imagePath: string | null };
+export type CategoryInput = { id?: string; name: string; position: number; imagePath: string | null; parentId?: string; hadParent?: boolean };
 
 export async function saveCategory(input: CategoryInput): Promise<{ error?: string }> {
   const { supabase } = await requireAdmin();
@@ -15,7 +15,18 @@ export async function saveCategory(input: CategoryInput): Promise<{ error?: stri
   if (input.imagePath && !/^categories\/[\w-]+\.(webp|jpg)$/.test(input.imagePath))
     return { error: "Invalid image path." };
 
-  const row = { name, position: input.position, image_path: input.imagePath };
+  if (input.parentId) {
+    if (input.parentId === input.id) return { error: "A category cannot be inside itself." };
+    const all = await supabase.from("categories").select("id, parent_id");
+    if (all.error) return { error: "Run supabase/phase6.sql in Supabase first." };
+    // Only two levels: a main category and its sub-categories.
+    if (all.data.find((c) => c.id === input.parentId)?.parent_id || all.data.some((c) => c.parent_id === input.id))
+      return { error: "Choose a main category. A category with sub-categories must stay a main one." };
+  }
+  const row = {
+    name, position: input.position, image_path: input.imagePath,
+    ...((input.parentId || input.hadParent) && { parent_id: input.parentId || null }),
+  };
   let oldPath: string | null = null;
   let error;
 

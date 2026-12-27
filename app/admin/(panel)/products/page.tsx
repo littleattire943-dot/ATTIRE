@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { formatPKR, imageUrl } from "@/lib/utils";
+import SearchForm from "@/components/admin/SearchForm";
 import DeleteButton from "@/components/admin/DeleteButton";
 import { deleteProduct } from "./actions";
 
@@ -27,10 +28,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         <h1 className="text-2xl font-semibold">Products</h1>
         <Link href="/admin/products/new" className="btn">Add product</Link>
       </div>
-      <form role="search" className="flex gap-2">
-        <input className="input" name="q" defaultValue={q} placeholder="Search by name" aria-label="Search products" />
-        <button className="btn-light">Search</button>
-      </form>
+      <SearchForm key={q} q={q} />
       {error && <p role="alert" className="card">{error.message}</p>}
       {data?.length === 0 && <p className="card">No products found.</p>}
       <ul className="space-y-3">

@@ -5,7 +5,7 @@ import { useFormStatus } from "react-dom";
 function Submit({ name }: { name: string }) {
   const { pending } = useFormStatus();
   return (
-    <button disabled={pending} aria-label={`Delete ${name}`} className="min-h-11 px-3 font-bold text-red-700">
+    <button disabled={pending} aria-busy={pending} aria-label={`Delete ${name}`} className="min-h-11 px-3 font-bold text-red-700">
       {pending ? "Deleting…" : "Delete"}
     </button>
   );

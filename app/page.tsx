@@ -9,6 +9,7 @@ import { ProductGrid } from "@/components/store/ProductCard";
 import Shell from "@/components/store/Shell";
 import { getCategories, getHero, getProducts, getReviews, getSettings, whatsappLink } from "@/lib/catalog";
 
+import { categoryTree } from "@/lib/categories";
 import { SITE_URL } from "@/lib/utils";
 
 export const revalidate = 60;
@@ -90,7 +91,7 @@ export default async function HomePage() {
       {categories.length > 0 && (
         <Section title="Shop by Collection">
           <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-            {categories.map((c, i) => (
+            {categoryTree(categories).map((c, i) => (
               <li key={c.id}>
                 <Link href={`/collections/${c.slug}`} className="block text-center">
                   <span className={`relative block aspect-square overflow-hidden rounded-3xl ${tints[i % 3]}`}>
@@ -123,7 +124,7 @@ export default async function HomePage() {
       <Section title="Perfect Gifts for Every Little One">
         <div className="grid grid-cols-2 gap-3">
           {([["For Baby Boys", "boys", "bg-sky"], ["For Baby Girls", "girls", "bg-blush"]] as const).map(([label, key, tint]) => {
-            const c = categories.find((x) => x.slug.includes(key));
+            const c = categories.find((x) => x.slug === `baby-${key}`);
             return (
               <Link key={key} href={c ? `/collections/${c.slug}` : "/shop"} className={`${tint} rounded-3xl p-5 text-center`}>
                 <span aria-hidden="true" className="mb-2 flex justify-center text-orange"><Icon name="heart" size={40} /></span>

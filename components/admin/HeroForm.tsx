@@ -68,7 +68,7 @@ export default function HeroForm({ initial }: { initial: HeroInput }) {
         Show heading and button on top of the image
       </label>
       <p className="text-sm text-mocha">Leave unticked if your text is already designed inside the image.</p>
-      <button className="btn w-full" disabled={saving || uploading}>{uploading ? "Uploading…" : saving ? "Saving…" : "Save"}</button>
+      <button className="btn w-full" disabled={saving || uploading} aria-busy={saving || uploading}>{uploading ? "Uploading…" : saving ? "Saving…" : "Save"}</button>
       {message && <p role="status" className="font-bold">{message}</p>}
     </form>
   );

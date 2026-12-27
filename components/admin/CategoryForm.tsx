@@ -8,7 +8,10 @@ import { imageUrl } from "@/lib/utils";
 
 const empty: CategoryInput = { name: "", position: 0, imagePath: null };
 
-export default function CategoryForm({ initial = empty }: { initial?: CategoryInput }) {
+export default function CategoryForm({ initial = empty, parents = [] }: {
+  initial?: CategoryInput;
+  parents?: { id: string; name: string }[];
+}) {
   const [form, setForm] = useState(initial);
   const [message, setMessage] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -51,6 +54,13 @@ export default function CategoryForm({ initial = empty }: { initial?: CategoryIn
           <input className="input" type="number" value={form.position} onChange={(e) => setForm({ ...form, position: Number(e.target.value) })} />
         </label>
       </div>
+      <label className="block">
+        <span className="label">Inside which main category?</span>
+        <select className="input" value={form.parentId ?? ""} onChange={(e) => setForm({ ...form, parentId: e.target.value })}>
+          <option value="">None (this is a main category)</option>
+          {parents.filter((p) => p.id !== form.id).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+        </select>
+      </label>
       {form.imagePath && (
         <div className="flex items-center gap-3">
           <Image src={imageUrl(form.imagePath)} alt="" width={80} height={80} className="size-20 rounded-xl object-cover" />
@@ -60,7 +70,7 @@ export default function CategoryForm({ initial = empty }: { initial?: CategoryIn
       <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Category photo" className="block max-w-full"
         disabled={uploading} onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
       <div className="flex items-center gap-3">
-        <button className="btn" disabled={saving || uploading}>{uploading ? "Uploading…" : saving ? "Saving…" : "Save"}</button>
+        <button className="btn" disabled={saving || uploading} aria-busy={saving || uploading}>{uploading ? "Uploading…" : saving ? "Saving…" : "Save"}</button>
         {message && <p role="status" className="font-bold">{message}</p>}
       </div>
     </form>

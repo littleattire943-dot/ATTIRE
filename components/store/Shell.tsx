@@ -2,6 +2,7 @@ import { hasImage } from "@/lib/has-image";
 import Link from "next/link";
 import Image from "next/image";
 import { getCategories, getSettings, isDemo, whatsappLink } from "@/lib/catalog";
+import { categoryTree } from "@/lib/categories";
 import { formatPKR } from "@/lib/utils";
 import Analytics from "./Analytics";
 import CartLink from "./CartLink";
@@ -17,6 +18,7 @@ const nav = [
 
 export default async function Shell({ children }: { children: React.ReactNode }) {
   const [settings, categories] = await Promise.all([getSettings(), getCategories()]);
+  const tree = categoryTree(categories);
   const logo = hasImage("logo.png");
   const chat = whatsappLink(settings.whatsapp, "Assalam o Alaikum! I have a question about LittleAttire.pk");
   const announcement = settings.announcement
@@ -39,8 +41,16 @@ export default async function Shell({ children }: { children: React.ReactNode })
               <Link href="/blog" className="block py-3 font-bold">Blog</Link>
               <Link href="/contact" className="block py-3 font-bold">Contact Us</Link>
               <p className="label mt-2">Shop by category</p>
-              <div className="grid grid-cols-2 gap-2">
-                {categories.map((c) => <Link key={c.id} href={`/collections/${c.slug}`} className="rounded-xl bg-peach px-3 py-3 text-sm font-bold">{c.name}</Link>)}
+              <div className="space-y-2">
+                {tree.map((m) => m.children.length === 0
+                  ? <Link key={m.id} href={`/collections/${m.slug}`} className="block rounded-xl bg-peach px-3 py-3 text-sm font-bold">{m.name}</Link>
+                  : (
+                    <details key={m.id} className="rounded-xl bg-peach px-3">
+                      <summary className="cursor-pointer py-3 text-sm font-bold">{m.name}</summary>
+                      <Link href={`/collections/${m.slug}`} className="block py-2 text-sm font-bold underline">View all</Link>
+                      {m.children.map((c) => <Link key={c.id} href={`/collections/${c.slug}`} className="block py-2 text-sm">{c.name}</Link>)}
+                    </details>
+                  ))}
               </div>
             </nav>
           </Menu>
@@ -50,8 +60,13 @@ export default async function Shell({ children }: { children: React.ReactNode })
           <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
             <Menu label={<>Categories <span aria-hidden="true">▾</span></>}>
               <div className="absolute inset-x-0 top-full border-b border-peach bg-white shadow-lg">
-                <div className="mx-auto grid max-w-6xl grid-cols-4 gap-3 p-6">
-                  {categories.map((c) => <Link key={c.id} href={`/collections/${c.slug}`} className="rounded-2xl bg-cream px-4 py-4 font-bold hover:bg-peach">{c.name}</Link>)}
+                <div className="mx-auto grid max-h-[70dvh] max-w-6xl grid-cols-4 gap-3 overflow-y-auto p-6">
+                  {tree.map((m) => (
+                    <div key={m.id} className="rounded-2xl bg-cream p-3">
+                      <Link href={`/collections/${m.slug}`} className="block font-bold hover:text-orange">{m.name}</Link>
+                      {m.children.map((c) => <Link key={c.id} href={`/collections/${c.slug}`} className="block py-1 text-sm hover:text-orange">{c.name}</Link>)}
+                    </div>
+                  ))}
                 </div>
               </div>
             </Menu>

@@ -78,7 +78,7 @@ export default function Checkout({ products, fee, freeShipping }: {
       </div>
       {error && <p role="alert" className="rounded-xl bg-blush p-3 font-bold">{error}</p>}
       {problem && <p className="font-bold text-red-700">Some items are out of stock. <Link href="/cart" className="underline">Fix your cart</Link></p>}
-      <button className="btn w-full" disabled={pending || problem}>{pending ? "Placing order…" : "Place order"}</button>
+      <button className="btn w-full" disabled={pending || problem} aria-busy={pending}>{pending ? "Placing order…" : "Place order"}</button>
     </form>
   );
 }

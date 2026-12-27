@@ -9,7 +9,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
     supabase.from("products")
       .select("*, product_variants(size, stock, position), product_images(path, position)")
       .eq("id", id).maybeSingle(),
-    supabase.from("categories").select("id, name").order("position"),
+    supabase.from("categories").select("*").order("position").order("name"),
   ]);
   if (!p) notFound();
 
@@ -21,7 +21,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
     <>
       <h1 className="mb-4 text-2xl font-semibold">Edit product</h1>
       <ProductForm
-        categories={categories ?? []}
+        categories={(categories ?? []).map((c) => ({ id: c.id, name: c.name, parentId: c.parent_id ?? null }))}
         initial={{
           id: p.id,
           name: p.name,
@@ -31,6 +31,8 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
           compareAt: p.compare_at_price,
           categoryId: p.category_id ?? "",
           stock: p.stock,
+          gender: p.gender ?? "",
+          hadGender: !!p.gender,
           badges: p.badges,
           isFeatured: p.is_featured,
           isActive: p.is_active,

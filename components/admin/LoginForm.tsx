@@ -16,7 +16,7 @@ export default function LoginForm() {
         <input className="input" name="password" type="password" autoComplete="current-password" required />
       </label>
       {error && <p role="alert" className="text-sm font-bold text-red-700">{error}</p>}
-      <button className="btn w-full" disabled={pending}>{pending ? "Signing in…" : "Sign in"}</button>
+      <button className="btn w-full" disabled={pending} aria-busy={pending}>{pending ? "Signing in…" : "Sign in"}</button>
     </form>
   );
 }

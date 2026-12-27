@@ -24,6 +24,21 @@ h1, h2, h3 { font-family: var(--font-display); }
   .btn-light { @apply inline-flex min-h-11 items-center justify-center rounded-full bg-peach px-4 font-bold text-cocoa disabled:opacity-60; }
 }
 
+/* Every button reacts to a tap, and shows a spinner while it is working. */
+@layer components {
+  button, .btn, .btn-light { @apply cursor-pointer; transition: transform .12s, filter .12s, box-shadow .12s; }
+  button:not(:disabled):hover, .btn:hover, .btn-light:hover { filter: brightness(.94); }
+  button:not(:disabled):active, .btn:active, .btn-light:active { transform: scale(.93); filter: brightness(.88); }
+  button:disabled { @apply cursor-not-allowed; }
+  [aria-busy="true"] { @apply cursor-wait; }
+  [aria-busy="true"]::before, .spinner {
+    content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .5em; vertical-align: -.125em;
+    border: 2px solid currentColor; border-right-color: transparent; border-radius: 9999px;
+    animation: spin .7s linear infinite;
+  }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
 .rich { @apply min-h-32 space-y-2; }
 .rich ul { @apply list-disc pl-5; }
 .rich h2, .rich h3 { @apply text-lg font-semibold; }

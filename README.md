@@ -66,6 +66,9 @@ Shop pages can take about a minute to show admin changes.
 ## Banner
 Run `supabase/phase5.sql` once, then Admin > Banner: upload a computer image (1920 x 800) and a phone image (1080 x 1350).
 
+## Categories
+Run `supabase/phase6.sql` once to add sub-categories, the Boys/Girls choice and the category list.
+
 ## 5. Images
 See `public/images/PUT-IMAGES-HERE.md`. To add them on GitHub: open `public/images`, Add file > Upload files, Commit. Vercel redeploys by itself.
 

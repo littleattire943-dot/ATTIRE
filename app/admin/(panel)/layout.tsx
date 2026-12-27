@@ -1,4 +1,5 @@
-import Link from "next/link";
+import LogoutButton from "@/components/admin/LogoutButton";
+import NavLink from "@/components/admin/NavLink";
 import { requireAdmin } from "@/lib/auth";
 import { logout } from "@/app/admin/actions";
 
@@ -20,10 +21,10 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     <div className="mx-auto max-w-5xl px-4 pb-16">
       <header className="flex flex-wrap items-center gap-2 py-4">
         <nav aria-label="Admin" className="flex flex-wrap gap-2">
-          {links.map((l) => <Link key={l.href} href={l.href} className="btn-light">{l.label}</Link>)}
+          {links.map((l) => <NavLink key={l.href} href={l.href} label={l.label} />)}
         </nav>
         <form action={logout} className="ml-auto">
-          <button className="min-h-11 px-3 font-bold underline">Log out</button>
+          <LogoutButton />
         </form>
       </header>
       <main>{children}</main>
