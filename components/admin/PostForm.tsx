@@ -56,6 +56,7 @@ export default function PostForm({ initial = empty }: { initial?: PostInput }) {
           <button type="button" className="font-bold text-red-700" onClick={() => setForm({ ...form, coverPath: null })}>Remove photo</button>
         </>
       )}
+      <p className="text-sm text-mocha">Cover photo size: 1200 × 800 pixels.</p>
       <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Cover photo" className="block max-w-full"
         disabled={uploading} onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
       <label className="flex min-h-11 items-center gap-2">

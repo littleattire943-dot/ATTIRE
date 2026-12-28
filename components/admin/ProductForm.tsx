@@ -134,7 +134,7 @@ export default function ProductForm({ categories, initial = empty }: {
 
       <section className="card space-y-3">
         <h2 className="text-lg font-semibold">Photos</h2>
-        <p className="text-sm text-mocha">Square photos work best. The first photo is the main one.</p>
+        <p className="text-sm text-mocha">Best size: 1200 × 1200 pixels (square). The first photo is the main one.</p>
         <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5">
           {form.images.map((path, i) => (
             <li key={path} className="space-y-1">

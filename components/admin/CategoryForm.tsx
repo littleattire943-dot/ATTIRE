@@ -67,6 +67,7 @@ export default function CategoryForm({ initial = empty, parents = [] }: {
           <button type="button" className="font-bold text-red-700" onClick={() => setForm({ ...form, imagePath: null })}>Remove photo</button>
         </div>
       )}
+      <p className="text-sm text-mocha">Photo size: 1000 × 1000 pixels (square), with no text on it.</p>
       <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Category photo" className="block max-w-full"
         disabled={uploading} onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
       <div className="flex items-center gap-3">
