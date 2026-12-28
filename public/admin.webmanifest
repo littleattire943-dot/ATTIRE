@@ -1,0 +1,15 @@
+{
+  "id": "/admin",
+  "name": "LittleAttire Admin",
+  "short_name": "LA Admin",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "background_color": "#fff8ef",
+  "theme_color": "#5d3e29",
+  "icons": [
+    { "src": "/admin-icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/admin-icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/admin-icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

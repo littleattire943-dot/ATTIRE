@@ -1,5 +1,6 @@
 import LogoutButton from "@/components/admin/LogoutButton";
 import NavLink from "@/components/admin/NavLink";
+import PageHelp from "@/components/admin/PageHelp";
 import { requireAdmin } from "@/lib/auth";
 import { logout } from "@/app/admin/actions";
 
@@ -27,7 +28,10 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           <LogoutButton />
         </form>
       </header>
-      <main>{children}</main>
+      <main>
+        <PageHelp />
+        {children}
+      </main>
     </div>
   );
 }
