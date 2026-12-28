@@ -24,7 +24,7 @@ export default function Cart({ products, freeShipping }: { products: CartProduct
       <ul className="space-y-3">
         {lines.map((l) => (
           <li key={l.productId + l.size} className="card flex gap-3">
-            <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-peach">
+            <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-sand">
               {l.product.image
                 ? <Image src={l.product.image} alt="" fill sizes="80px" className="object-cover" />
                 : <Teddy className="h-full w-full p-2" />}

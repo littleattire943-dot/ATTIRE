@@ -185,7 +185,7 @@ export default function ProductForm({ categories, initial = empty }: {
         </label>
       </section>
 
-      {error && <p role="alert" className="rounded-xl bg-blush p-3 font-bold">{error}</p>}
+      {error && <p role="alert" className="rounded-xl bg-beige p-3 font-bold">{error}</p>}
       <button className="btn w-full" disabled={saving || uploading} aria-busy={saving || uploading}>{saving ? "Saving…" : "Save product"}</button>
     </form>
   );

@@ -23,7 +23,7 @@ export default function BuyBox({ id, name, sizes, stock, whatsapp }: {
               <label key={s.size} className="cursor-pointer">
                 <input type="radio" name="size" className="peer sr-only" value={s.size} disabled={s.stock === 0}
                   checked={size === s.size} onChange={() => { setSize(s.size); setAdded(false); }} />
-                <span className="flex min-h-11 items-center rounded-full border border-mocha/30 bg-white px-4 font-bold peer-checked:border-orange peer-checked:bg-peach peer-focus-visible:outline-3 peer-focus-visible:outline-orange peer-disabled:line-through peer-disabled:opacity-50">
+                <span className="flex min-h-11 items-center rounded-full border border-mocha/30 bg-white px-4 font-bold peer-checked:border-choco peer-checked:bg-sand peer-focus-visible:outline-3 peer-focus-visible:outline-choco peer-disabled:line-through peer-disabled:opacity-50">
                   {s.size}
                 </span>
               </label>
@@ -38,7 +38,7 @@ export default function BuyBox({ id, name, sizes, stock, whatsapp }: {
             {needsSize ? "Choose a size first" : "Add to Cart"}
           </button>
           <p role="status">
-            {added && <span className="block rounded-xl bg-peach p-3 text-center font-bold">Added ♥ <Link href="/cart" className="underline">View cart</Link></span>}
+            {added && <span className="block rounded-xl bg-sand p-3 text-center font-bold">Added ♥ <Link href="/cart" className="underline">View cart</Link></span>}
           </p>
           {whatsapp && !needsSize && (
             <a className="btn-light w-full" href={`${whatsapp.split("?")[0]}?text=${encodeURIComponent(message)}`}>Order on WhatsApp</a>

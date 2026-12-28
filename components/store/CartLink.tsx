@@ -9,7 +9,7 @@ export default function CartLink() {
   return (
     <Link href="/cart" aria-label={`Cart, ${count} items`} className="relative flex size-11 items-center justify-center">
       <Icon name="bag" />
-      {count > 0 && <span className="absolute right-0 top-0 min-w-5 rounded-full bg-orange px-1 text-center text-xs font-bold text-white">{count}</span>}
+      {count > 0 && <span className="absolute right-0 top-0 min-w-5 rounded-full bg-choco px-1 text-center text-xs font-bold text-white">{count}</span>}
     </Link>
   );
 }

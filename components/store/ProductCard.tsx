@@ -8,7 +8,7 @@ export function Badges({ badges }: { badges: string[] }) {
   return (
     <>
       {BADGES.filter((b) => badges.includes(b.value)).map((b) => (
-        <span key={b.value} className="rounded-full bg-orange px-2 py-1 text-[11px] font-bold uppercase text-white">{b.label}</span>
+        <span key={b.value} className="rounded-full bg-choco px-2 py-1 text-[11px] font-bold uppercase text-white">{b.label}</span>
       ))}
     </>
   );
@@ -17,16 +17,16 @@ export function Badges({ badges }: { badges: string[] }) {
 export default function ProductCard({ product: p }: { product: Product }) {
   return (
     <li>
-      <Link href={`/products/${p.slug}`} className="block h-full overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-peach">
-        <div className="relative aspect-square bg-peach">
+      <Link href={`/products/${p.slug}`} className="block h-full overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-taupe/60">
+        <div className="grad-ivory relative aspect-square">
           {p.images[0]
             ? <Image src={p.images[0]} alt={p.name} fill sizes="(min-width: 1024px) 270px, 50vw" className="object-cover" />
             : <Teddy className="h-full w-full p-8" />}
           <div className="absolute left-2 top-2 flex flex-wrap gap-1"><Badges badges={p.badges} /></div>
         </div>
-        <div className="p-3">
+        <div className="p-3 text-center">
           <h3 className="text-sm font-medium leading-snug sm:text-base">{p.name}</h3>
-          <p className="mt-1 flex flex-wrap items-baseline gap-2">
+          <p className="mt-1 flex flex-wrap items-baseline justify-center gap-x-2">
             <span className="font-bold">{formatPKR(p.price)}</span>
             {p.compareAt && <s className="text-sm text-mocha">{formatPKR(p.compareAt)}</s>}
           </p>

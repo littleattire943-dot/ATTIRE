@@ -1,27 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #fdf8f1;
-  --color-cocoa: #4a2e22;
-  --color-mocha: #7a5445;
-  --color-peach: #fbe3d0;
-  --color-orange: #a94c16;
-  --color-blush: #f9dfe1;
-  --color-sky: #ddeef5;
+  --color-cream: #fff8ef;   /* soft ivory */
+  --color-cocoa: #4a2f1d;   /* text */
+  --color-choco: #5d3e29;   /* dark chocolate: buttons, labels */
+  --color-mocha: #6f4b33;   /* secondary text */
+  --color-olive: #96936f;   /* muted olive: decoration only, too light for small text */
+  --color-sand: #f7efe0;
+  --color-beige: #f7dcc2;
+  --color-sage: #c9c3a6;
+  --color-taupe: #d9c9b3;
   --font-display: var(--font-fredoka), ui-rounded, sans-serif;
   --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
 }
 
 body { background: var(--color-cream); color: var(--color-cocoa); }
 h1, h2, h3 { font-family: var(--font-display); }
-:focus-visible { outline: 3px solid var(--color-orange); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--color-choco); outline-offset: 2px; }
 
 @layer components {
-  .card { @apply rounded-2xl bg-white p-4 shadow-sm ring-1 ring-peach; }
+  .card { @apply rounded-2xl bg-white p-4 shadow-sm ring-1 ring-taupe/60; }
   .input { @apply w-full rounded-xl border border-mocha/30 bg-white px-3 py-2.5 text-base; }
   .label { @apply mb-1 block text-sm font-bold text-mocha; }
-  .btn { @apply inline-flex min-h-11 items-center justify-center rounded-full bg-orange px-5 font-bold text-white disabled:opacity-60; }
-  .btn-light { @apply inline-flex min-h-11 items-center justify-center rounded-full bg-peach px-4 font-bold text-cocoa disabled:opacity-60; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center rounded-full bg-choco px-5 font-bold text-white disabled:opacity-60; }
+  .btn-light { @apply inline-flex min-h-11 items-center justify-center rounded-full bg-sand ring-1 ring-taupe px-4 font-bold text-cocoa disabled:opacity-60; }
 }
 
 /* Every button reacts to a tap, and shows a spinner while it is working. */
@@ -42,3 +44,9 @@ h1, h2, h3 { font-family: var(--font-display); }
 .rich { @apply min-h-32 space-y-2; }
 .rich ul { @apply list-disc pl-5; }
 .rich h2, .rich h3 { @apply text-lg font-semibold; }
+
+/* Gradients from the brand palette */
+@utility grad-beige { background-image: linear-gradient(120deg, #f7dcc2, #f3c8a4); }
+@utility grad-ivory { background-image: linear-gradient(120deg, #fff8ef, #f7efe0); }
+@utility grad-sage { background-image: linear-gradient(120deg, #c9c3a6, #b9b295); }
+@utility grad-taupe { background-image: linear-gradient(120deg, #d9c9b3, #c9b89f); }

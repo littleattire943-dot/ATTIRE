@@ -76,7 +76,7 @@ export default function Checkout({ products, fee, freeShipping }: {
         <p className="flex justify-between pt-2"><span>Delivery</span><span>{shipping ? formatPKR(shipping) : "Free"}</span></p>
         <p className="flex justify-between text-lg font-bold"><span>Total (pay on delivery)</span><span>{formatPKR(subtotal + shipping)}</span></p>
       </div>
-      {error && <p role="alert" className="rounded-xl bg-blush p-3 font-bold">{error}</p>}
+      {error && <p role="alert" className="rounded-xl bg-beige p-3 font-bold">{error}</p>}
       {problem && <p className="font-bold text-red-700">Some items are out of stock. <Link href="/cart" className="underline">Fix your cart</Link></p>}
       <button className="btn w-full" disabled={pending || problem} aria-busy={pending}>{pending ? "Placing order…" : "Place order"}</button>
     </form>

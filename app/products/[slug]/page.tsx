@@ -52,7 +52,7 @@ export default async function ProductPage({ params }: Props) {
         <div className="grid gap-6 md:grid-cols-2">
           {product.images.length
             ? <Gallery images={product.images} name={product.name} />
-            : <div className="aspect-square rounded-3xl bg-peach"><Teddy className="h-full w-full p-16" /></div>}
+            : <div className="aspect-square rounded-3xl bg-sand"><Teddy className="h-full w-full p-16" /></div>}
           <div className="space-y-4">
             <div className="flex flex-wrap gap-1"><Badges badges={product.badges} /></div>
             <h1 className="text-3xl font-semibold">{product.name}</h1>
