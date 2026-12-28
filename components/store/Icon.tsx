@@ -22,10 +22,10 @@ export default function Icon({ name, size = 24 }: { name: keyof typeof paths; si
 export function Teddy({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
-      <g fill="#c89b7b"><circle cx="27" cy="28" r="14" /><circle cx="73" cy="28" r="14" /><circle cx="50" cy="54" r="33" /></g>
-      <ellipse cx="50" cy="66" rx="17" ry="13" fill="#fbe3d0" />
-      <g fill="#4a2e22"><circle cx="39" cy="49" r="3.500" /><circle cx="61" cy="49" r="3.500" /><ellipse cx="50" cy="60" rx="5" ry="3.500" /></g>
-      <path d="M50 63v5m-6 2q6 4 12 0" stroke="#4a2e22" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <g fill="#b8aa90"><circle cx="27" cy="28" r="14" /><circle cx="73" cy="28" r="14" /><circle cx="50" cy="54" r="33" /></g>
+      <ellipse cx="50" cy="66" rx="17" ry="13" fill="#f7efe0" />
+      <g fill="#4a2f1d"><circle cx="39" cy="49" r="3.500" /><circle cx="61" cy="49" r="3.500" /><ellipse cx="50" cy="60" rx="5" ry="3.500" /></g>
+      <path d="M50 63v5m-6 2q6 4 12 0" stroke="#4a2f1d" strokeWidth="2" fill="none" strokeLinecap="round" />
     </svg>
   );
 }

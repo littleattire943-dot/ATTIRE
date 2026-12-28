@@ -24,12 +24,12 @@ export default function Banner({ desktop, mobile, showText, heading, subheading,
     return (
       <section>
         <h1 className="sr-only">{heading}</h1>
-        <Link href={href} className="block bg-peach">{picture}</Link>
+        <Link href={href} className="block bg-sand">{picture}</Link>
       </section>
     );
   }
   return (
-    <section className="relative bg-peach">
+    <section className="relative bg-sand">
       {picture}
       <div className="absolute inset-x-4 bottom-4 space-y-2 rounded-3xl bg-cream/90 p-4 md:inset-x-auto md:bottom-auto md:left-[6%] md:top-1/2 md:max-w-md md:-translate-y-1/2 md:p-8">
         <h1 className="text-3xl font-semibold leading-tight md:text-4xl">{heading}</h1>

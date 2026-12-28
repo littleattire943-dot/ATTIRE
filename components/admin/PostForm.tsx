@@ -62,7 +62,7 @@ export default function PostForm({ initial = empty }: { initial?: PostInput }) {
         <input type="checkbox" className="size-5" checked={form.published} onChange={(e) => setForm({ ...form, published: e.target.checked })} />
         Published (visible on website)
       </label>
-      {error && <p role="alert" className="rounded-xl bg-blush p-3 font-bold">{error}</p>}
+      {error && <p role="alert" className="rounded-xl bg-beige p-3 font-bold">{error}</p>}
       <button className="btn w-full" disabled={saving || uploading} aria-busy={saving || uploading}>{uploading ? "Uploading…" : saving ? "Saving…" : "Save post"}</button>
     </form>
   );

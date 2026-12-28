@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Icon, { Teddy } from "@/components/store/Icon";
 import Banner from "@/components/store/Banner";
+import CategoryGrid from "@/components/store/CategoryGrid";
 import JsonLd from "@/components/store/JsonLd";
 import { ProductGrid } from "@/components/store/ProductCard";
 import Shell from "@/components/store/Shell";
@@ -15,7 +16,7 @@ import { SITE_URL } from "@/lib/utils";
 export const revalidate = 60;
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const tints = ["bg-peach", "bg-blush", "bg-sky"];
+const tints = ["grad-beige", "grad-ivory", "grad-sage"];
 
 const trust = [
   ["cash", "Cash on Delivery", "Pay when it arrives"],
@@ -40,11 +41,13 @@ const faqs = [
 function Section({ title, href, children }: { title: string; href?: string; children: React.ReactNode }) {
   return (
     <section className="mx-auto max-w-6xl px-4 py-7">
-      <div className="mb-4 flex items-end justify-between gap-3">
-        <h2 className="text-2xl font-semibold sm:text-3xl">{title}</h2>
-        {href && <Link href={href} className="shrink-0 py-2 text-sm font-bold underline">View all</Link>}
+      <div className="mb-5 flex items-center justify-center gap-3">
+        <span aria-hidden="true" className="h-px w-6 shrink-0 bg-olive sm:w-16" />
+        <h2 className="text-center text-2xl font-semibold sm:text-3xl">{title}</h2>
+        <span aria-hidden="true" className="h-px w-6 shrink-0 bg-olive sm:w-16" />
       </div>
       {children}
+      {href && <p className="mt-4 text-center"><Link href={href} className="btn-light">View all</Link></p>}
     </section>
   );
 }
@@ -76,10 +79,10 @@ export default async function HomePage() {
         <Banner {...banner} {...text} showText={hero?.showText ?? false} />
       ) : (
         <section className="mx-auto max-w-6xl px-4 pt-4">
-          <div className="grid overflow-hidden rounded-3xl bg-peach md:grid-cols-2 md:items-center">
+          <div className="grid overflow-hidden rounded-3xl grad-beige md:grid-cols-2 md:items-center">
             <Teddy className="mx-auto w-44 pt-6 md:order-2 md:w-72 md:py-8" />
             <div className="space-y-3 p-6 md:p-10">
-              <p className="font-bold text-orange">Made with Love ♥</p>
+              <p className="font-bold text-choco">Made with Love ♥</p>
               <h1 className="text-4xl font-semibold leading-tight md:text-5xl">{text.heading}</h1>
               <p className="text-lg text-mocha">{text.subheading}</p>
               <Link href={text.href} className="btn">{text.label}</Link>
@@ -89,21 +92,8 @@ export default async function HomePage() {
       )}
 
       {categories.length > 0 && (
-        <Section title="Shop by Collection">
-          <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-            {categoryTree(categories).map((c, i) => (
-              <li key={c.id}>
-                <Link href={`/collections/${c.slug}`} className="block text-center">
-                  <span className={`relative block aspect-square overflow-hidden rounded-3xl ${tints[i % 3]}`}>
-                    {c.image
-                      ? <Image src={c.image} alt="" fill sizes="(min-width: 1024px) 150px, 33vw" className="object-cover" />
-                      : <Teddy className="h-full w-full p-4" />}
-                  </span>
-                  <span className="mt-2 block text-sm font-bold leading-tight">{c.name}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <Section title="Shop by Collection" href="/collections">
+          <CategoryGrid categories={categoryTree(categories)} />
         </Section>
       )}
 
@@ -111,7 +101,7 @@ export default async function HomePage() {
         <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {trust.map(([icon, title, text]) => (
             <li key={title} className="card text-center">
-              <span className="mx-auto mb-2 flex size-12 items-center justify-center rounded-full bg-peach text-orange"><Icon name={icon} /></span>
+              <span className="mx-auto mb-2 flex size-12 items-center justify-center rounded-full bg-sand text-choco"><Icon name={icon} /></span>
               <h3 className="font-medium">{title}</h3>
               <p className="text-sm text-mocha">{text}</p>
             </li>
@@ -123,11 +113,11 @@ export default async function HomePage() {
 
       <Section title="Perfect Gifts for Every Little One">
         <div className="grid grid-cols-2 gap-3">
-          {([["For Baby Boys", "boys", "bg-sky"], ["For Baby Girls", "girls", "bg-blush"]] as const).map(([label, key, tint]) => {
+          {([["For Baby Boys", "boys", "grad-sage"], ["For Baby Girls", "girls", "grad-beige"]] as const).map(([label, key, tint]) => {
             const c = categories.find((x) => x.slug === `baby-${key}`);
             return (
               <Link key={key} href={c ? `/collections/${c.slug}` : "/shop"} className={`${tint} rounded-3xl p-5 text-center`}>
-                <span aria-hidden="true" className="mb-2 flex justify-center text-orange"><Icon name="heart" size={40} /></span>
+                <span aria-hidden="true" className="mb-2 flex justify-center text-choco"><Icon name="heart" size={40} /></span>
                 <span className="font-display block text-xl font-semibold">{label}</span>
                 <span className="text-sm font-bold underline">Shop now</span>
               </Link>
@@ -151,7 +141,7 @@ export default async function HomePage() {
           <ul className="flex snap-x gap-3 overflow-x-auto pb-2" tabIndex={0} aria-label="Reviews, scroll sideways">
             {reviews.map((r) => (
               <li key={r.id} className="card w-72 shrink-0 snap-start">
-                <p className="text-orange" aria-label={`${r.rating} out of 5 stars`}>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</p>
+                <p className="text-choco" aria-label={`${r.rating} out of 5 stars`}>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</p>
                 <p className="my-2">{r.body}</p>
                 <p className="text-sm font-bold">{r.customer_name}{r.city ? `, ${r.city}` : ""}</p>
               </li>
@@ -172,14 +162,14 @@ export default async function HomePage() {
       </Section>
 
       <Section title="Need help choosing?">
-        <div className="rounded-3xl bg-sky p-6 text-center">
+        <div className="rounded-3xl grad-sage p-6 text-center">
           <p className="mb-3">Tell us the baby&apos;s age and your budget, and we will suggest a gift.</p>
           {chat ? <a href={chat} className="btn">Chat on WhatsApp</a> : <p className="font-bold">WhatsApp chat is coming soon.</p>}
         </div>
       </Section>
 
       <Section title="Join Our Little Family">
-        <div className="rounded-3xl bg-blush p-6 text-center">
+        <div className="rounded-3xl grad-taupe p-6 text-center">
           <p className="mb-3">New arrivals, gift ideas and sweet moments ♥</p>
           {settings.instagram ? <a href={settings.instagram} className="btn">Follow on Instagram</a> : <p className="font-bold">Our Instagram page is coming soon.</p>}
         </div>

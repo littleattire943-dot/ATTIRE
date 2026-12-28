@@ -38,7 +38,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
             <li key={p.id} className="card flex flex-wrap items-center gap-3">
               {main
                 ? <Image src={imageUrl(main.path)} alt="" width={64} height={64} className="size-16 rounded-xl object-cover" />
-                : <div className="size-16 rounded-xl bg-peach" />}
+                : <div className="size-16 rounded-xl bg-sand" />}
               <div className="min-w-0 flex-1">
                 <p className="truncate font-bold">{p.name}</p>
                 <p className="text-sm text-mocha">
